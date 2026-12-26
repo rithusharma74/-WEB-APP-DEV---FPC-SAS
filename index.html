@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class Timetable</title>
+  <style>
+  @import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap");
+  :root { color-scheme: light; --page:#fff8ec; --card:#fff; --text:#14245c; --line:#fff;
+    --blue:#9fd0ff; --green:#b4ec8c; --yellow:#ffe566; --pink:#ffb3d1; --orange:#ffc078; --purple:#d3bcff; }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --page:#0e1330; --card:#181f48; --text:#f3f5ff; --line:#181f48;
+      --blue:#1d5590; --green:#356b22; --yellow:#776300; --pink:#8c2a57; --orange:#8f4c0d; --purple:#55389c; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--page); }
+  body { font-family: "Baloo 2", "Segoe UI", sans-serif; color: var(--text); padding: 20px; }
+  header { max-width: 1150px; margin: 0 auto 20px; padding: 18px; text-align: center; color: #fff;
+    background: #14245c; border-radius: 24px; border-bottom: 12px solid;
+    border-image: linear-gradient(90deg,#e53935 20%,#fb8c00 20% 40%,#fdd835 40% 60%,#1e88e5 60% 80%,#7cb342 80%) 1; }
+  .brand { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .brand img { width: 90px; border-radius: 50%; background: #fff; }
+  h1 { font-size: 32px; font-weight: 800; }
+  header p { font-size: 22px; color: #fdd835; font-weight: 700; }
+  .app { max-width: 1150px; margin: auto; background: var(--card); border-radius: 24px; border: 4px solid #1e88e5; }
+  main { padding: 20px; }
+  h2 { font-size: 26px; }
+  .info { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 12px 0; }
+  .info span { background: var(--yellow); padding: 4px 16px; border-radius: 30px; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; min-width: 960px; border-collapse: collapse; text-align: center; font-size: 14px; }
+  th, td { border: 3px solid var(--line); padding: 10px 5px; }
+  thead th { background: #14245c; color: #fff; font-size: 16px; }
+  tbody th { color: #fff; background: #c62828; font-size: 16px; }
+  tbody tr:nth-child(2) th { background: #c75c00; }
+  tbody tr:nth-child(3) th { background: #8a6500; }
+  tbody tr:nth-child(4) th { background: #1565c0; }
+  tbody tr:nth-child(5) th { background: #33691e; }
+  .blue { background: var(--blue); } .green { background: var(--green); } .yellow { background: var(--yellow); }
+  .pink { background: var(--pink); } .orange { background: var(--orange); } .purple { background: var(--purple); }
+  .gap { font-weight: 800; font-size: 17px; }
+  .break { background: var(--orange); }
+  .lunch { background: var(--green); }
+  .nap { background: var(--purple); }
+  body { background-image: radial-gradient(#fb8c0055 3px, transparent 4px), radial-gradient(#1e88e555 3px, transparent 4px);
+    background-size: 48px 48px; background-position: 0 0, 24px 24px; }
+  header { background: linear-gradient(120deg,#14245c,#4527a0,#ad1457); box-shadow: 0 8px 0 #fb8c00; }
+  .app { box-shadow: 10px 10px 0 #fdd835; }
+  h2 { display: inline-block; border-bottom: 6px solid #e53935; border-radius: 4px; }
+  table { border-collapse: separate; border-spacing: 4px; }
+  th, td { border: 0; border-radius: 12px; }
+  td:hover { outline: 3px solid #e53935; }
+  footer { text-align: center; font-size: 18px; font-weight: 800; margin-top: 30px; }
+  @keyframes move-dots { from { background-position: 0 0, 24px 24px; } to { background-position: 48px 48px, 72px 72px; } }
+  body { animation: move-dots 4s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { body { animation: none; } }
+  body { animation: none; background-image: none; }
+  .sky { position: fixed; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; }
+  .sky span { position: absolute; top: 100%; font-size: 40px; animation: float-up linear infinite; }
+  @keyframes float-up { to { transform: translateY(-115vh) rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .sky { display: none; } }
+</style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <span style="left:2%; animation-duration:12s; animation-delay:-0s">&#128218;</span>
+    <span style="left:10%; animation-duration:17s; animation-delay:-7s">&#127891;</span>
+    <span style="left:18%; animation-duration:13s; animation-delay:-1s">&#128187;</span>
+    <span style="left:26%; animation-duration:18s; animation-delay:-8s">&#9999;&#65039;</span>
+    <span style="left:34%; animation-duration:14s; animation-delay:-2s">&#128161;</span>
+    <span style="left:42%; animation-duration:19s; animation-delay:-9s">&#127760;</span>
+    <span style="left:50%; animation-duration:15s; animation-delay:-3s">&#128218;</span>
+    <span style="left:58%; animation-duration:20s; animation-delay:-10s">&#127891;</span>
+    <span style="left:66%; animation-duration:16s; animation-delay:-4s">&#128187;</span>
+    <span style="left:74%; animation-duration:12s; animation-delay:-11s">&#9999;&#65039;</span>
+    <span style="left:82%; animation-duration:17s; animation-delay:-5s">&#128161;</span>
+    <span style="left:90%; animation-duration:13s; animation-delay:-12s">&#127760;</span>
+  </div>
+  <header>
+    <div class="brand">
+      <img src="logo.png" alt="College logo">
+      <h1>SASURIE COLLEGE OF ARTS &amp; SCIENCE</h1>
+    </div>
+    <p>II - BSC - IT<br>Batch: 2025 - 2028<br>Class Tutor: Ms. Abirami</p>
+  </header>
+
+  <div class="app">
+
+    <main>
+      <h2>Class Timetable</h2>
+      <div class="info">
+        <span><b>Class:</b> II - BSC - IT</span>
+        <span><b>View:</b> Weekly</span>
+        <span><b>Total Students:</b> 32</span>
+      </div>
+      <div class="scroll">
+      <table>
+        <thead>
+        <tr>
+          <th>Day</th>
+          <th>1<br><small>9:00 - 9:45</small></th>
+          <th>2<br><small>9:45 - 10:30</small></th>
+          <th>Break<br><small>10:30 - 10:45</small></th>
+          <th>3<br><small>10:45 - 11:30</small></th>
+          <th>4<br><small>11:30 - 12:15</small></th>
+          <th>Lunch<br><small>12:15 - 1:15</small></th>
+          <th>5<br><small>1:15 - 2:00</small></th>
+          <th>Power Nap<br><small>2:00 - 2:15</small></th>
+          <th>6<br><small>2:15 - 3:00</small></th>
+          <th>Break<br><small>3:00 - 3:15</small></th>
+          <th>7<br><small>3:15 - 4:00</small></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <th scope="row">MON</th>
+          <td class="blue"><b>OS</b><br><small>Mr. Arun Raj</small></td>
+          <td class="pink"><b>TAM</b></td>
+          <td rowspan="5" class="gap break">Break</td>
+          <td class="yellow"><b>ENG</b></td>
+          <td class="orange"><b>WEB LAB</b><br><small>Mr. Jagadeesan</small></td>
+          <td rowspan="5" class="gap lunch">Lunch</td>
+          <td class="green"><b>LIN</b><br><small>Mr. Arun Raj</small></td>
+          <td rowspan="5" class="gap nap">Power Nap</td>
+          <td class="purple"><b>IOT</b><br><small>Ms. Abirami</small></td>
+          <td rowspan="5" class="gap break">Break</td>
+          <td class="blue"><b>VAC</b></td>
+        </tr>
+        <tr>
+          <th scope="row">TUE</th>
+          <td class="pink"><b>TAM</b></td>
+          <td class="blue"><b>OS</b><br><small>Mr. Arun Raj</small></td>
+          <td class="yellow"><b>ENG</b></td>
+          <td class="orange"><b>WEB LAB</b><br><small>Mr. Jagadeesan</small></td>
+          <td class="orange"><b>WEB LAB</b><br><small>Mr. Jagadeesan</small></td>
+          <td class="orange"><b>WEB LAB</b><br><small>Mr. Jagadeesan</small></td>
+          <td class="blue"><b>VAC</b></td>
+        </tr>
+        <tr>
+          <th scope="row">WED</th>
+          <td class="green"><b>LIN LAB</b><br><small>Mr. Arun Raj</small></td>
+          <td class="green"><b>LIN LAB</b><br><small>Mr. Arun Raj</small></td>
+          <td class="green"><b>LIN</b><br><small>Mr. Arun Raj</small></td>
+          <td class="purple"><b>IOT</b><br><small>Ms. Abirami</small></td>
+          <td class="pink"><b>TAM</b></td>
+          <td class="purple"><b>IOT</b><br><small>Ms. Abirami</small></td>
+          <td class="blue"><b>VAC</b></td>
+        </tr>
+        <tr>
+          <th scope="row">THU</th>
+          <td class="blue"><b>OS</b><br><small>Mr. Arun Raj</small></td>
+          <td class="green"><b>LIN</b><br><small>Mr. Arun Raj</small></td>
+          <td class="purple"><b>IOT</b><br><small>Ms. Abirami</small></td>
+          <td class="green"><b>LIN</b><br><small>Mr. Arun Raj</small></td>
+          <td class="yellow"><b>ENG</b></td>
+          <td class="pink"><b>TAM</b></td>
+          <td class="blue"><b>VAC</b></td>
+        </tr>
+        <tr>
+          <th scope="row">FRI</th>
+          <td class="yellow"><b>ENG</b></td>
+          <td class="blue"><b>OS</b><br><small>Mr. Arun Raj</small></td>
+          <td class="pink"><b>TAM</b></td>
+          <td class="green"><b>LIN</b><br><small>Mr. Arun Raj</small></td>
+          <td class="purple"><b>IOT</b><br><small>Ms. Abirami</small></td>
+          <td class="pink"><b>TAM</b></td>
+          <td class="blue"><b>VAC</b></td>
+        </tr>
+        </tbody>
+      </table>
+      </div>
+      <h2 style="margin:28px 0 12px">About the Subjects</h2>
+      <div class="scroll">
+      <table>
+        <thead><tr><th>Short name</th><th>Subject</th><th>Teacher</th></tr></thead>
+        <tbody>
+          <tr><td class="blue"><b>OS</b></td><td>Operating Systems</td><td>Mr. Arun Raj</td></tr>
+          <tr><td class="green"><b>LIN</b></td><td>Linux and Shell Programming</td><td>Mr. Arun Raj</td></tr>
+          <tr><td class="green"><b>LIN LAB</b></td><td>Linux and Shell Programming Lab</td><td>Mr. Arun Raj</td></tr>
+          <tr><td class="purple"><b>IOT</b></td><td>Internet of Things</td><td>Ms. Abirami</td></tr>
+          <tr><td class="orange"><b>WEB LAB</b></td><td>Web Application Development Lab</td><td>Mr. Jagadeesan</td></tr>
+          <tr><td class="pink"><b>TAM</b></td><td>Tamil</td><td>-</td></tr>
+          <tr><td class="yellow"><b>ENG</b></td><td>English</td><td>-</td></tr>
+          <tr><td class="blue"><b>VAC</b></td><td>VAC</td><td>-</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </main>
+  </div>
+  <footer>&#127891; Create Your Future &#127891;<br>Designed by RITHU RAJ SHARMA .P</footer>
+</body>
+</html>
